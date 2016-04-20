@@ -159,6 +159,5 @@ $myCreds = New-Object System.Management.Automation.PSCredential( $username,($sec
 //HTTP Request to Rest API
 
 $uri = "https://aaronsdev.service-now.com/api/now/table/sys_user?sysparm_limit=100000&sysparm_exclude_reference_link=true"
-
 Request-Rest -URL $uri -credentials $myCreds -OutFile "\\ken-dev-bi002\DVPKicker\users.xml" -ContentType 'application/json' -Headers $headers
 
