@@ -113,7 +113,7 @@ function Request-Rest{
     $response.Close()
 }
 
-#Get Password from Database
+//Get Password from Database
 $SqlConnection = New-Object System.Data.SqlClient.SqlConnection
 $SqlConnection.ConnectionString = "Server=ken-dev-bi002;Database=NSC;Integrated Security=True"
 $SqlCmd = New-Object System.Data.SqlClient.SqlCommand
@@ -127,7 +127,7 @@ $SqlAdapter.Fill($DataSet)
 $SqlConnection.Close()
 $pass = $DataSet.Tables[0].Rows[0][0]
 
-#Get Key from Database
+//Get Key from Database
 $SqlConnection = New-Object System.Data.SqlClient.SqlConnection
 $SqlConnection.ConnectionString = "Server=ken-dev-bi002;Database=NSC;Integrated Security=True"
 $SqlCmd = New-Object System.Data.SqlClient.SqlCommand
@@ -144,19 +144,19 @@ $KeyArray = $DataSet.Tables[0].Rows[0][0]
 [int[]]$KeyTrue = $KeyArray.Split("{,}")
 
 
-#Decrypt password from DB
+//Decrypt password from DB
 $encryptedpwdFromDB = $pass #String retrieved from database
 
-#Decrypt key 
+//Decrypt key 
 $key= $KeyTrue #Key Array retrieved from database
     
-#Convert the password to plain text
+//Convert the password to plain text
 $secPasswd = $encryptedpwdFromDB | ConvertTo-SecureString -key $key | ForEach-Object {[Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($_))}
-#Saves Credentials as a PSCredential object
+//Saves Credentials as a PSCredential object
 $username = "haloguest"	
 $myCreds = New-Object System.Management.Automation.PSCredential( $username,($secPasswd | ConvertTo-SecureString -AsPlainText -Force))
 
-#HTTP Request to Rest API
+//HTTP Request to Rest API
 
 $uri = "https://aaronsdev.service-now.com/api/now/table/sys_user?sysparm_limit=100000&sysparm_exclude_reference_link=true"
 Request-Rest -URL $uri -credentials $myCreds -OutFile "\\ken-dev-bi002\DVPKicker\users.xml" -ContentType 'application/json' -Headers $headers
